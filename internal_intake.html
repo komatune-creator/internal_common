@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="一般内科問診">
+<meta name="theme-color" content="#1B6B4C">
+<title>一般内科　初診問診票</title>
+
+<script>
+const manifestData = {
+  name: "一般内科　初診問診票",
+  short_name: "一般内科問診",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#F0F7F3",
+  theme_color: "#1B6B4C",
+  icons: [
+    { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM4IiBmaWxsPSIjMUI2QjRDIi8+PHRleHQgeD0iOTYiIHk9IjEyOCIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPvCfqbrwn4+7PC90ZXh0Pjwvc3ZnPg==", sizes: "192x192", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type:"application/json"});
+const manifestUrl = URL.createObjectURL(blob);
+const link = document.createElement("link");
+link.rel = "manifest"; link.href = manifestUrl;
+document.head.appendChild(link);
+</script>
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM4IiBmaWxsPSIjMUI2QjRDIi8+PHRleHQgeD0iOTYiIHk9IjEyOCIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPvCfqbrwn4+7PC90ZXh0Pjwvc3ZnPg==">
+
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: 'Hiragino Kaku Gothic ProN','Meiryo',sans-serif; background: #F0F7F3; color: #1A2A22; }
+
+.header { background: #1B6B4C; padding: 14px 20px; padding-top: calc(14px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.header-title { color: #fff; font-weight: 800; font-size: 17px; }
+.header-sub { color: rgba(255,255,255,0.65); font-size: 12px; }
+
+.progress { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
+.dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; cursor: pointer; padding: 2px 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; transition: all 0.2s; }
+.dot-label { font-size: 9px; color: rgba(255,255,255,0.7); white-space: nowrap; }
+.dot-label.active { color: #fff; font-weight: 700; }
+
+.content { max-width: 800px; margin: 0 auto; padding: 20px 16px 100px; }
+
+.card { background: #fff; border-radius: 14px; border: 1px solid #D5E5DC; padding: 20px; margin-bottom: 16px; }
+
+.section-title { font-size: 21px; font-weight: 800; color: #1B6B4C; text-align: center; margin-bottom: 6px; }
+.section-sub { font-size: 13px; color: #6A8078; text-align: center; margin-bottom: 20px; }
+
+.field-label { font-size: 14px; color: #6A8078; font-weight: 600; display: block; margin-bottom: 6px; }
+
+input[type=text], input[type=date], input[type=tel], input[type=number], textarea, select {
+  width: 100%; padding: 13px 10px; font-size: 16px; border: 2px solid #D5E5DC; border-radius: 12px; outline: none; font-family: inherit; background: #fff;
+}
+select { padding: 13px 6px; }
+input:focus, textarea:focus, select:focus { border-color: #1B6B4C; }
+textarea { min-height: 90px; resize: vertical; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.radio-inline { display: flex; gap: 10px; }
+.radio-opt { flex: 1; text-align: center; padding: 12px 0; border-radius: 12px; cursor: pointer; border: 2px solid #D5E5DC; background: #fff; font-size: 15px; }
+.radio-opt.selected { background: #1B6B4C; color: #fff; border-color: #1B6B4C; font-weight: 700; }
+
+.symptom-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #D5E5DC; }
+.symptom-item:last-child { border-bottom: none; }
+.symptom-label { flex: 1; font-size: 15px; line-height: 1.4; }
+.symptom-btns { display: flex; gap: 8px; flex-shrink: 0; }
+.symptom-btn { min-width: 60px; text-align: center; padding: 10px 14px; border-radius: 10px; cursor: pointer; border: 2px solid #D5E5DC; background: #fff; font-size: 14px; }
+.symptom-btn.selected-yes { background: #1B6B4C; color: #fff; border-color: #1B6B4C; font-weight: 700; }
+.symptom-btn.selected-no { background: #555; color: #fff; border-color: #555; font-weight: 700; }
+
+.q-block { margin-bottom: 16px; }
+.q-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.nav-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.btn { padding: 15px 24px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; border: 2px solid #1B6B4C; min-width: 110px; font-family: inherit; }
+.btn:active { opacity: 0.75; }
+.btn-primary { background: #1B6B4C; color: #fff; }
+.btn-outline { background: #fff; color: #1B6B4C; }
+.btn-disabled { background: #D5E5DC; color: #6A8078; border-color: #D5E5DC; cursor: not-allowed; }
+
+.info-box { background: #E3F0E9; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #1B6B4C; margin-bottom: 16px; line-height: 1.6; }
+
+.section-header { font-weight: 700; font-size: 15px; color: #1B6B4C; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #E3F0E9; }
+
+.alert-item { border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; display: flex; flex-direction: column; }
+.modal-header { background: #1B6B4C; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.modal-header span { color: #fff; font-weight: 700; font-size: 16px; }
+.modal-close { background: rgba(255,255,255,0.2); border: none; color: #fff; border-radius: 10px; padding: 8px 20px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.modal-iframe { flex: 1; border: none; background: #fff; }
+
+.hidden { display: none !important; }
+
+.multi-check { display: flex; flex-direction: column; gap: 8px; }
+.multi-check-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid #D5E5DC; border-radius: 12px; cursor: pointer; background: #fff; }
+.multi-check-row.checked { background: #E3F0E9; border-color: #1B6B4C; }
+.multi-check-box { width: 26px; height: 26px; border-radius: 7px; border: 2px solid #A9C6B7; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #1B6B4C; flex-shrink: 0; background: #fff; }
+.multi-check-row.checked .multi-check-box { border-color: #1B6B4C; background: #1B6B4C; color: #fff; }
+.multi-check-label { font-size: 15px; line-height: 1.4; }
+
+.summary-row { display: flex; padding: 8px 0; border-bottom: 1px solid #EAF2ED; font-size: 14px; }
+.summary-key { width: 140px; color: #6A8078; flex-shrink: 0; }
+.summary-val { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-sub">小松トータルケアクリニック</div>
+    <div class="header-title">一般内科　初診問診票</div>
+  </div>
+  <div class="progress" id="progressDots"></div>
+</div>
+
+<div class="content" id="mainContent"></div>
+
+<div class="modal-overlay hidden" id="pdfModal">
+  <div class="modal-header">
+    <span>📄 問診サマリー プレビュー</span>
+    <button class="modal-close" onclick="closePdf()">✕ 閉じる</button>
+  </div>
+  <iframe class="modal-iframe" id="pdfFrame" title="問診サマリー"></iframe>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// 症状チェックリスト定義（臓器系別）
+// ══════════════════════════════════════════
+const SYMPTOM_GROUPS = [
+  { group:"general", title:"全身の症状", color:"#1B6B4C" },
+  { group:"cardio", title:"胸・心臓に関する症状", color:"#C0392B" },
+  { group:"resp", title:"呼吸に関する症状", color:"#2980B9" },
+  { group:"gi", title:"お腹・消化器の症状", color:"#B9770E" },
+  { group:"uro", title:"排尿に関する症状", color:"#16A085" },
+  { group:"neuro", title:"神経・その他の症状", color:"#7A5B8B" },
+];
+
+const SYMPTOMS = [
+  // 全身
+  { key:"fatigue", label:"強いだるさ・疲れやすさが続く", group:"general", flag:null },
+  { key:"weight_loss", label:"半年で体重が5kg以上減った（意図せず）", group:"general", flag:"危険" },
+  { key:"edema", label:"手足やまぶたがむくむ", group:"general", flag:null },
+  { key:"night_sweats", label:"ひどい寝汗をかく", group:"general", flag:null },
+  // 循環器
+  { key:"chest_pain", label:"胸の痛み・締めつけ感がある", group:"cardio", flag:"危険" },
+  { key:"palpitation", label:"動悸（心臓がドキドキする）がある", group:"cardio", flag:null },
+  { key:"exertional_dyspnea", label:"坂道や階段で息切れする", group:"cardio", flag:null },
+  { key:"syncope", label:"失神・気を失ったことがある", group:"cardio", flag:"危険" },
+  // 呼吸器
+  { key:"cough", label:"咳が2週間以上続いている", group:"resp", flag:"要精査" },
+  { key:"sputum", label:"痰がからむ・色のついた痰が出る", group:"resp", flag:null },
+  { key:"hemoptysis", label:"血の混じった痰が出た", group:"resp", flag:"危険" },
+  { key:"wheeze", label:"ゼーゼー・ヒューヒュー音がする", group:"resp", flag:null },
+  // 消化器
+  { key:"abd_pain", label:"腹痛が続いている", group:"gi", flag:null },
+  { key:"bowel_change", label:"下痢や便秘が続く・便通が変わった", group:"gi", flag:null },
+  { key:"nausea", label:"吐き気・食欲不振がある", group:"gi", flag:null },
+  { key:"melena", label:"黒い便・血便が出た", group:"gi", flag:"危険" },
+  // 泌尿器
+  { key:"dysuria", label:"排尿時の痛み・違和感がある", group:"uro", flag:null },
+  { key:"frequency", label:"トイレが近い・夜間に何度も起きる", group:"uro", flag:null },
+  { key:"hematuria", label:"血尿が出た", group:"uro", flag:"要精査" },
+  // 神経・その他
+  { key:"headache", label:"頭痛が続く・以前と違う頭痛がある", group:"neuro", flag:null },
+  { key:"dizziness", label:"めまい・ふらつきがある", group:"neuro", flag:null },
+  { key:"numbness", label:"手足のしびれ・力が入りにくい", group:"neuro", flag:"要精査" },
+  { key:"joint_pain", label:"関節の痛み・腫れがある", group:"neuro", flag:null },
+];
+
+// ══════════════════════════════════════════
+// 状態
+// ══════════════════════════════════════════
+let state = {
+  step: 0,
+  name: "", kana: "", dob: "", dobY: null, dobM: null, dobD: null, sex: null, phone: "",
+  referredBy: "",
+  visitReasonSymptom: false, visitReasonCheckup: false, visitReasonFollowup: false, visitReasonOther: false,
+  chiefComplaint: "", onsetDate: "", course: "",
+  symptoms: {},
+  htn: null, htnDetail: "",
+  dm: null, dmDetail: "",
+  dyslipidemia: null, dyslipidemiaDetail: "",
+  otherChronic: "",
+  surgeryHistory: "",
+  familyHistory: "",
+  anticoagulant: null, anticoagulantDetail: "",
+  currentMeds: "",
+  allergies: "",
+  smoking: null, smokingDetail: "",
+  drinking: null, drinkingDetail: "",
+  exercise: null,
+  note: "",
+};
+
+const GROUP_LABELS = ["患者情報","受診理由","症状","既往歴","家族歴/薬","生活歴","結果"];
+const today = () => new Date().toISOString().split("T")[0];
+
+// ══════════════════════════════════════════
+// 生年月日プルダウン
+// ══════════════════════════════════════════
+function yearOptions(selected) {
+  const cy = new Date().getFullYear();
+  let o = "";
+  for (let y = cy; y >= cy - 110; y--) o += `<option value="${y}"${y===selected?" selected":""}>${y}年</option>`;
+  return o;
+}
+function monthOptions(selected) {
+  let o = "";
+  for (let m = 1; m <= 12; m++) o += `<option value="${m}"${m===selected?" selected":""}>${m}月</option>`;
+  return o;
+}
+function dayOptions(selected) {
+  let o = "";
+  for (let d = 1; d <= 31; d++) o += `<option value="${d}"${d===selected?" selected":""}>${d}日</option>`;
+  return o;
+}
+function updateDob(part, value) {
+  value = value ? Number(value) : null;
+  if (part === "year") state.dobY = value;
+  if (part === "month") state.dobM = value;
+  if (part === "day") state.dobD = value;
+  if (state.dobY && state.dobM && state.dobD) {
+    state.dob = `${state.dobY}-${String(state.dobM).padStart(2,"0")}-${String(state.dobD).padStart(2,"0")}`;
+  } else state.dob = "";
+  rerender();
+}
+
+// ══════════════════════════════════════════
+// アラート判定
+// ══════════════════════════════════════════
+function getFlags() {
+  const flags = [];
+  const dangerSymptoms = SYMPTOMS.filter(item => item.flag === "危険" && state.symptoms[item.key]);
+  dangerSymptoms.forEach(item => {
+    let msg = "";
+    if (item.key === "chest_pain") msg = "🔴 胸痛あり：急性冠症候群等の除外が必要です。バイタル・心電図を優先してください。";
+    else if (item.key === "syncope") msg = "🔴 失神歴あり：不整脈・起立性・神経調節性の鑑別が必要です。";
+    else if (item.key === "hemoptysis") msg = "🔴 喀血あり：呼吸器精査（胸部画像等）を優先してください。";
+    else if (item.key === "melena") msg = "🔴 黒色便・血便あり：消化管出血の可能性。緊急性を評価してください。";
+    else if (item.key === "weight_loss") msg = "🔴 意図しない体重減少：悪性疾患・内分泌疾患等の精査を検討してください。";
+    else msg = `🔴 ${item.label}`;
+    flags.push(["red", msg]);
+  });
+
+  const investigate = SYMPTOMS.filter(item => item.flag === "要精査" && state.symptoms[item.key]);
+  investigate.forEach(item => {
+    if (item.key === "cough") flags.push(["yellow", "🟡 遷延する咳（2週間以上）：胸部画像・結核等の鑑別を検討してください。"]);
+    else if (item.key === "hematuria") flags.push(["yellow", "🟡 血尿あり：尿路系の精査（尿検査・画像）を検討してください。"]);
+    else if (item.key === "numbness") flags.push(["yellow", "🟡 しびれ・脱力あり：神経学的評価を検討してください。"]);
+    else flags.push(["yellow", `🟡 ${item.label}`]);
+  });
+
+  // 生活習慣病の未治療
+  if (state.htn === true && state.htnDetail && state.htnDetail.includes("未")) flags.push(["yellow", "🟡 高血圧の指摘があるが未治療の可能性。血圧評価をしてください。"]);
+  if (state.dm === true) flags.push(["yellow", "🟡 糖尿病の既往・指摘あり。血糖・HbA1cの確認を検討してください。"]);
+  if (state.anticoagulant === true) flags.push(["yellow", `🟡 抗凝固薬・抗血小板薬使用中：${state.anticoagulantDetail || "詳細未記入"}`]);
+
+  if (flags.length === 0) flags.push(["green", "🟢 現時点で緊急性の高い症状は確認されていません。"]);
+  return flags;
+}
+
+// ══════════════════════════════════════════
+// UI部品
+// ══════════════════════════════════════════
+function radioInline(options, value, fieldName) {
+  return `<div class="radio-inline">
+    ${options.map(([label,val]) => `
+      <div class="radio-opt${value===val?" selected":""}" onclick='setField(${JSON.stringify(fieldName)}, ${JSON.stringify(val)})'>${label}</div>
+    `).join("")}
+  </div>`;
+}
+function setField(fieldName, val) { state[fieldName] = val; rerender(); }
+
+function multiCheck(label, fieldName, checked) {
+  return `<div class="multi-check-row${checked?" checked":""}" onclick='toggleField(${JSON.stringify(fieldName)})'>
+    <div class="multi-check-box">${checked?"✓":""}</div>
+    <div class="multi-check-label">${label}</div>
+  </div>`;
+}
+function toggleField(fieldName) { state[fieldName] = !state[fieldName]; rerender(); }
+
+function navRow(leftLabel, leftAction, leftDisabled, rightLabel, rightAction, rightDisabled) {
+  const left = leftLabel ? `<button class="btn btn-outline${leftDisabled?" btn-disabled":""}" onclick="${leftAction}" ${leftDisabled?"disabled":""}>${leftLabel}</button>` : `<div></div>`;
+  const right = rightLabel ? `<button class="btn btn-primary${rightDisabled?" btn-disabled":""}" onclick="${rightAction}" ${rightDisabled?"disabled":""}>${rightLabel}</button>` : `<div></div>`;
+  return `<div class="nav-row">${left}${right}</div>`;
+}
+
+// ══════════════════════════════════════════
+// 各ステップ
+// ══════════════════════════════════════════
+function renderStep0() {
+  const s = state;
+  return `
+    <div class="section-title">患者情報</div>
+    <div class="section-sub">ご本人またはスタッフがご記入ください</div>
+    <div class="card">
+      <div class="q-block">
+        <label class="field-label">氏名</label>
+        <input type="text" value="${s.name}" placeholder="例：山田 太郎" oninput="state.name=this.value">
+      </div>
+      <div class="q-block">
+        <label class="field-label">フリガナ</label>
+        <input type="text" value="${s.kana}" placeholder="例：ヤマダ タロウ" oninput="state.kana=this.value">
+      </div>
+      <div class="grid2 q-block">
+        <div>
+          <label class="field-label">生年月日</label>
+          <div style="display:flex;gap:8px">
+            <select onchange="updateDob('year',this.value)" style="flex:1.3"><option value="">年</option>${yearOptions(s.dobY)}</select>
+            <select onchange="updateDob('month',this.value)" style="flex:1"><option value="">月</option>${monthOptions(s.dobM)}</select>
+            <select onchange="updateDob('day',this.value)" style="flex:1"><option value="">日</option>${dayOptions(s.dobD)}</select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">性別</label>
+          ${radioInline([["男性","male"],["女性","female"]], s.sex, 'sex')}
+        </div>
+      </div>
+      <div class="q-block">
+        <label class="field-label">電話番号</label>
+        <input type="tel" value="${s.phone}" placeholder="例：090-1234-5678" oninput="state.phone=this.value">
+      </div>
+      <div class="q-block">
+        <label class="field-label">紹介元（紹介状をお持ちの場合）</label>
+        <input type="text" value="${s.referredBy}" placeholder="例：○○病院 △△先生" oninput="state.referredBy=this.value">
+      </div>
+    </div>
+    ${navRow("","",true,"次へ →","goTo(1)",false)}
+  `;
+}
+
+function renderStep1() {
+  const s = state;
+  return `
+    <div class="section-title">受診理由</div>
+    <div class="section-sub">今回受診されたきっかけを教えてください</div>
+    <div class="card">
+      <div class="q-block">
+        <div class="q-title">受診の目的（当てはまるものすべて）</div>
+        <div class="multi-check">
+          ${multiCheck("気になる症状がある", "visitReasonSymptom", s.visitReasonSymptom)}
+          ${multiCheck("健診・人間ドックで異常を指摘された", "visitReasonCheckup", s.visitReasonCheckup)}
+          ${multiCheck("他院からの紹介・経過観察", "visitReasonFollowup", s.visitReasonFollowup)}
+          ${multiCheck("その他", "visitReasonOther", s.visitReasonOther)}
+        </div>
+      </div>
+      <div class="q-block">
+        <label class="field-label">一番気になっている症状・受診理由</label>
+        <textarea oninput="state.chiefComplaint=this.value" placeholder="例：健診で血圧が高いと言われた、咳が続く など">${s.chiefComplaint}</textarea>
+      </div>
+      <div class="q-block">
+        <label class="field-label">いつ頃からですか</label>
+        <input type="text" value="${s.onsetDate}" placeholder="例：1か月前から、3日前から急に" oninput="state.onsetDate=this.value">
+      </div>
+      <div class="q-block">
+        <label class="field-label">これまでの経過</label>
+        <textarea oninput="state.course=this.value" placeholder="悪化している／変わらない／良くなってきた など">${s.course}</textarea>
+      </div>
+    </div>
+    ${navRow("← 前へ","goTo(0)",false,"次へ →","goTo(2)",false)}
+  `;
+}
+
+function renderStep2() {
+  return `
+    <div class="section-title">症状について</div>
+    <div class="section-sub">最近当てはまる症状をお答えください</div>
+    <div class="info-box">各項目について「はい」「いいえ」でお答えください。心当たりがなくても正直にお答えください。</div>
+    ${SYMPTOM_GROUPS.map(g => `
+      <div class="card">
+        <div class="section-header" style="color:${g.color};border-bottom-color:${g.color}22">${g.title}</div>
+        ${SYMPTOMS.filter(item => item.group === g.group).map(item => `
+          <div class="symptom-item">
+            <div class="symptom-label">${item.label}</div>
+            <div class="symptom-btns">
+              <div class="symptom-btn${state.symptoms[item.key]===true?" selected-yes":""}" onclick="setSymptom('${item.key}',true)">はい</div>
+              <div class="symptom-btn${state.symptoms[item.key]===false?" selected-no":""}" onclick="setSymptom('${item.key}',false)">いいえ</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `).join("")}
+    ${navRow("← 前へ","goTo(1)",false,"次へ →","goTo(3)",!symptomsDone())}
+  `;
+}
+function symptomsDone() { return SYMPTOMS.every(item => state.symptoms[item.key] !== undefined); }
+function setSymptom(key, val) { state.symptoms[key] = val; rerender(); }
+
+function renderStep3() {
+  const s = state;
+  return `
+    <div class="section-title">既往歴・生活習慣病</div>
+    <div class="section-sub">これまでにかかった病気についてお聞きします</div>
+    <div class="card">
+      <div class="section-header">生活習慣病の指摘・治療</div>
+      <div class="q-block">
+        <div class="q-title">高血圧を指摘された、または治療していますか？</div>
+        ${radioInline([["はい",true],["いいえ",false]], s.htn, 'htn')}
+        ${s.htn ? `<div style="margin-top:10px"><input type="text" value="${s.htnDetail}" placeholder="治療中の薬／未治療 など" oninput="state.htnDetail=this.value"></div>` : ""}
+      </div>
+      <div class="q-block">
+        <div class="q-title">糖尿病を指摘された、または治療していますか？</div>
+        ${radioInline([["はい",true],["いいえ",false]], s.dm, 'dm')}
+        ${s.dm ? `<div style="margin-top:10px"><input type="text" value="${s.dmDetail}" placeholder="治療内容／HbA1c値など（わかれば）" oninput="state.dmDetail=this.value"></div>` : ""}
+      </div>
+      <div class="q-block">
+        <div class="q-title">脂質異常症（コレステロール・中性脂肪）を指摘されましたか？</div>
+        ${radioInline([["はい",true],["いいえ",false]], s.dyslipidemia, 'dyslipidemia')}
+        ${s.dyslipidemia ? `<div style="margin-top:10px"><input type="text" value="${s.dyslipidemiaDetail}" placeholder="治療中の薬／未治療 など" oninput="state.dyslipidemiaDetail=this.value"></div>` : ""}
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-block">
+        <label class="field-label">その他の持病・治療中の病気</label>
+        <textarea oninput="state.otherChronic=this.value" placeholder="例：喘息、胃潰瘍、甲状腺の病気 など">${s.otherChronic}</textarea>
+      </div>
+      <div class="q-block">
+        <label class="field-label">手術・入院歴</label>
+        <textarea oninput="state.surgeryHistory=this.value" placeholder="例：〇年前に胆石で手術">${s.surgeryHistory}</textarea>
+      </div>
+    </div>
+    ${navRow("← 前へ","goTo(2)",false,"次へ →","goTo(4)",s.htn===null||s.dm===null||s.dyslipidemia===null)}
+  `;
+}
+
+function renderStep4() {
+  const s = state;
+  return `
+    <div class="section-title">家族歴・お薬について</div>
+    <div class="card">
+      <div class="section-header">家族歴</div>
+      <div class="q-block">
+        <label class="field-label">血縁者の主な病気（高血圧・糖尿病・心臓病・脳卒中・がん など）</label>
+        <textarea oninput="state.familyHistory=this.value" placeholder="例：父が心筋梗塞、母が糖尿病">${s.familyHistory}</textarea>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-header">お薬について</div>
+      <div class="q-block">
+        <div class="q-title">血をサラサラにするお薬（抗凝固薬・抗血小板薬）を飲んでいますか？</div>
+        <div style="font-size:12px;color:#6A8078;margin-bottom:8px">例：ワーファリン、エリキュース、バイアスピリン、プラビックスなど</div>
+        ${radioInline([["はい",true],["いいえ",false]], s.anticoagulant, 'anticoagulant')}
+        ${s.anticoagulant ? `<div style="margin-top:10px"><input type="text" value="${s.anticoagulantDetail}" placeholder="薬剤名をご記入ください" oninput="state.anticoagulantDetail=this.value"></div>` : ""}
+      </div>
+      <div class="q-block">
+        <label class="field-label">現在服用中のお薬（上記以外・お薬手帳があればご提示ください）</label>
+        <textarea oninput="state.currentMeds=this.value" placeholder="薬剤名をご記入ください">${s.currentMeds}</textarea>
+      </div>
+      <div class="q-block">
+        <label class="field-label">薬・食物などのアレルギー</label>
+        <textarea oninput="state.allergies=this.value" placeholder="例：ペニシリン系でじんましん">${s.allergies}</textarea>
+      </div>
+    </div>
+    ${navRow("← 前へ","goTo(3)",false,"次へ →","goTo(5)",s.anticoagulant===null)}
+  `;
+}
+
+function renderStep5() {
+  const s = state;
+  return `
+    <div class="section-title">生活歴</div>
+    <div class="card">
+      <div class="q-block">
+        <div class="q-title">喫煙</div>
+        ${radioInline([["吸わない","none"],["以前吸っていた","past"],["現在吸っている","current"]], s.smoking, 'smoking')}
+        ${s.smoking && s.smoking!=="none" ? `<div style="margin-top:10px"><input type="text" value="${s.smokingDetail}" placeholder="本数・年数（例：20本×20年）" oninput="state.smokingDetail=this.value"></div>` : ""}
+      </div>
+      <div class="q-block">
+        <div class="q-title">飲酒</div>
+        ${radioInline([["飲まない","none"],["時々","sometimes"],["毎日","daily"]], s.drinking, 'drinking')}
+        ${s.drinking && s.drinking!=="none" ? `<div style="margin-top:10px"><input type="text" value="${s.drinkingDetail}" placeholder="量・種類など" oninput="state.drinkingDetail=this.value"></div>` : ""}
+      </div>
+      <div class="q-block">
+        <div class="q-title">運動習慣</div>
+        ${radioInline([["ほぼしない","none"],["週1〜2回","sometimes"],["週3回以上","regular"]], s.exercise, 'exercise')}
+      </div>
+      <div class="q-block">
+        <label class="field-label">その他、伝えておきたいこと（自由記入）</label>
+        <textarea oninput="state.note=this.value" placeholder="何でも自由にご記入ください">${s.note}</textarea>
+      </div>
+    </div>
+    ${navRow("← 前へ","goTo(4)",false,"結果を見る →","goTo(6)",!s.smoking||!s.drinking||!s.exercise)}
+  `;
+}
+
+function renderStep6() {
+  const s = state;
+  const flags = getFlags();
+  const yesSymptoms = SYMPTOMS.filter(item => s.symptoms[item.key]);
+  return `
+    <div class="section-title">📋 問診サマリー</div>
+    ${s.name ? `<div class="section-sub">${s.name}様</div>` : ""}
+
+    <div class="card">
+      <div class="section-header">医師への報告事項</div>
+      ${flags.map(([lv,txt]) => {
+        const bg = lv==="red" ? "#FDDEDE" : lv==="yellow" ? "#FFF3CD" : "#D4EDDA";
+        const col = lv==="red" ? "#8B1A1A" : lv==="yellow" ? "#7A5500" : "#1A6B3C";
+        return `<div class="alert-item" style="background:${bg};color:${col}">${txt}</div>`;
+      }).join("")}
+    </div>
+
+    <div class="card">
+      <div class="section-header">陽性症状（${yesSymptoms.length}件）／系統別</div>
+      ${yesSymptoms.length === 0 ? '<div style="color:#6A8078;font-size:14px">該当する症状はありませんでした</div>' :
+        SYMPTOM_GROUPS.map(g => {
+          const gy = SYMPTOMS.filter(item => item.group === g.group && s.symptoms[item.key]);
+          if (gy.length === 0) return "";
+          return `<div style="margin-bottom:10px">
+            <div style="font-size:13px;font-weight:700;color:${g.color};margin-bottom:4px">${g.title}（${gy.length}）</div>
+            ${gy.map(item => `<div class="summary-row"><div class="summary-val">✓ ${item.label}${item.flag?`<span style="color:#C0392B;font-size:12px;margin-left:6px">[${item.flag}]</span>`:""}</div></div>`).join("")}
+          </div>`;
+        }).join("")}
+    </div>
+
+    <div class="card">
+      <div class="section-header">受診理由・現病歴</div>
+      <div class="summary-row"><div class="summary-key">受診理由</div><div class="summary-val">${s.chiefComplaint||"—"}</div></div>
+      <div class="summary-row"><div class="summary-key">いつから</div><div class="summary-val">${s.onsetDate||"—"}</div></div>
+      <div class="summary-row"><div class="summary-key">経過</div><div class="summary-val">${s.course||"—"}</div></div>
+    </div>
+
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-outline" style="flex:1" onclick="resetAll()">最初からやり直す</button>
+      <button class="btn btn-primary" style="flex:1" onclick="showPdf()">📄 PDFで表示</button>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════
+// アクション
+// ══════════════════════════════════════════
+function goTo(step) { state.step=step; rerender(); window.scrollTo(0,0); }
+
+function resetAll() {
+  state = {
+    step: 0, name:"", kana:"", dob:"", dobY:null, dobM:null, dobD:null, sex:null, phone:"",
+    referredBy:"",
+    visitReasonSymptom:false, visitReasonCheckup:false, visitReasonFollowup:false, visitReasonOther:false,
+    chiefComplaint:"", onsetDate:"", course:"", symptoms:{},
+    htn:null, htnDetail:"", dm:null, dmDetail:"", dyslipidemia:null, dyslipidemiaDetail:"",
+    otherChronic:"", surgeryHistory:"", familyHistory:"", anticoagulant:null, anticoagulantDetail:"",
+    currentMeds:"", allergies:"", smoking:null, smokingDetail:"", drinking:null, drinkingDetail:"",
+    exercise:null, note:"",
+  };
+  rerender(); window.scrollTo(0,0);
+}
+
+function visitReasonText() {
+  const items = [];
+  if (state.visitReasonSymptom) items.push("症状");
+  if (state.visitReasonCheckup) items.push("健診異常の精査");
+  if (state.visitReasonFollowup) items.push("紹介・経過観察");
+  if (state.visitReasonOther) items.push("その他");
+  return items.length ? items.join("、") : "—";
+}
+
+function showPdf() {
+  const s = state;
+  const flags = getFlags();
+  const yesSymptoms = SYMPTOMS.filter(item => s.symptoms[item.key]);
+  const todayStr = new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
+  const sexLabel = s.sex==="male"?"男性":s.sex==="female"?"女性":"—";
+  const smokingLabel = {none:"吸わない",past:"以前吸っていた",current:"現在吸っている"}[s.smoking]||"—";
+  const drinkingLabel = {none:"飲まない",sometimes:"時々",daily:"毎日"}[s.drinking]||"—";
+  const exerciseLabel = {none:"ほぼしない",sometimes:"週1〜2回",regular:"週3回以上"}[s.exercise]||"—";
+
+  const html = `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<style>
+body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;font-size:12.5px;color:#1A2A22;margin:16px;background:#F0F7F3;}
+h1{font-size:19px;color:#1B6B4C;margin:0 0 4px;}
+.sub{font-size:12px;color:#6A8078;margin-bottom:16px;}
+.sec{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #D5E5DC;margin-bottom:12px;}
+.sec-t{font-size:13px;font-weight:700;color:#1B6B4C;margin-bottom:10px;border-bottom:2px solid #E3F0E9;padding-bottom:6px;}
+.row{display:flex;padding:5px 0;border-bottom:1px solid #EAF2ED;font-size:12.5px;}
+.row:last-child{border-bottom:none;}
+.key{width:120px;color:#6A8078;flex-shrink:0;}
+.val{flex:1;}
+.al{border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:12.5px;font-weight:600;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+.ft{margin-top:16px;padding-top:8px;border-top:1px solid #D5E5DC;font-size:10px;color:#6A8078;text-align:center;}
+.pbtn{display:block;margin:0 auto 16px;padding:10px 32px;background:#1B6B4C;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;}
+</style></head><body>
+<button class="pbtn" onclick="window.print()">🖨️ 印刷 / PDF保存</button>
+<h1>一般内科　初診問診サマリー</h1>
+<div class="sub">小松トータルケアクリニック　${todayStr}${s.name?"　患者："+s.name+"様":""}</div>
+
+<div class="sec"><div class="sec-t">医師への報告事項</div>
+${flags.map(([lv,txt])=>{const bg=lv==="red"?"#FDDEDE":lv==="yellow"?"#FFF3CD":"#D4EDDA";const col=lv==="red"?"#8B1A1A":lv==="yellow"?"#7A5500":"#1A6B3C";return `<div class="al" style="background:${bg};color:${col}">${txt}</div>`;}).join("")}
+</div>
+
+<div class="sec"><div class="sec-t">患者基本情報</div>
+<div class="grid2">
+<div class="row"><div class="key">氏名</div><div class="val">${s.name||"—"}（${s.kana||"—"}）</div></div>
+<div class="row"><div class="key">生年月日</div><div class="val">${s.dob||"—"}</div></div>
+<div class="row"><div class="key">性別</div><div class="val">${sexLabel}</div></div>
+<div class="row"><div class="key">電話</div><div class="val">${s.phone||"—"}</div></div>
+</div>
+<div class="row"><div class="key">紹介元</div><div class="val">${s.referredBy||"—"}</div></div>
+</div>
+
+<div class="sec"><div class="sec-t">受診理由・現病歴</div>
+<div class="row"><div class="key">受診目的</div><div class="val">${visitReasonText()}</div></div>
+<div class="row"><div class="key">受診理由</div><div class="val">${s.chiefComplaint||"—"}</div></div>
+<div class="row"><div class="key">いつから</div><div class="val">${s.onsetDate||"—"}</div></div>
+<div class="row"><div class="key">経過</div><div class="val">${s.course||"—"}</div></div>
+</div>
+
+<div class="sec"><div class="sec-t">陽性症状（${yesSymptoms.length}件）／系統別</div>
+${yesSymptoms.length===0 ? '<div style="color:#6A8078">該当なし</div>' : SYMPTOM_GROUPS.map(g => {
+  const gy = SYMPTOMS.filter(item => item.group===g.group && s.symptoms[item.key]);
+  if (gy.length===0) return "";
+  return `<div style="margin-bottom:8px"><div style="font-size:12px;font-weight:700;color:${g.color};margin-bottom:3px">${g.title}</div>${gy.map(item=>`<div class="row"><div class="val">✓ ${item.label}${item.flag?` <span style="color:#C0392B">[${item.flag}]</span>`:""}</div></div>`).join("")}</div>`;
+}).join("")}
+</div>
+
+<div class="sec"><div class="sec-t">既往歴・生活習慣病</div>
+<div class="row"><div class="key">高血圧</div><div class="val">${s.htn?"あり："+(s.htnDetail||"詳細未記入"):"なし"}</div></div>
+<div class="row"><div class="key">糖尿病</div><div class="val">${s.dm?"あり："+(s.dmDetail||"詳細未記入"):"なし"}</div></div>
+<div class="row"><div class="key">脂質異常症</div><div class="val">${s.dyslipidemia?"あり："+(s.dyslipidemiaDetail||"詳細未記入"):"なし"}</div></div>
+<div class="row"><div class="key">その他持病</div><div class="val">${s.otherChronic||"—"}</div></div>
+<div class="row"><div class="key">手術・入院歴</div><div class="val">${s.surgeryHistory||"—"}</div></div>
+</div>
+
+<div class="sec"><div class="sec-t">家族歴・お薬</div>
+<div class="row"><div class="key">家族歴</div><div class="val">${s.familyHistory||"—"}</div></div>
+<div class="row"><div class="key">抗凝固薬等</div><div class="val">${s.anticoagulant?"あり："+(s.anticoagulantDetail||"詳細未記入"):"なし"}</div></div>
+<div class="row"><div class="key">その他服薬</div><div class="val">${s.currentMeds||"—"}</div></div>
+<div class="row"><div class="key">アレルギー</div><div class="val">${s.allergies||"—"}</div></div>
+</div>
+
+<div class="sec"><div class="sec-t">生活歴</div>
+<div class="row"><div class="key">喫煙</div><div class="val">${smokingLabel}${s.smokingDetail?"（"+s.smokingDetail+"）":""}</div></div>
+<div class="row"><div class="key">飲酒</div><div class="val">${drinkingLabel}${s.drinkingDetail?"（"+s.drinkingDetail+"）":""}</div></div>
+<div class="row"><div class="key">運動</div><div class="val">${exerciseLabel}</div></div>
+</div>
+
+${s.note ? `<div class="sec"><div class="sec-t">その他・自由記入</div><div style="font-size:12.5px">${s.note}</div></div>` : ""}
+
+<div class="ft">小松トータルケアクリニック　一般内科</div>
+</body></html>`;
+
+  document.getElementById("pdfFrame").srcdoc = html;
+  document.getElementById("pdfModal").classList.remove("hidden");
+}
+
+function closePdf() { document.getElementById("pdfModal").classList.add("hidden"); }
+
+// ══════════════════════════════════════════
+// レンダリング
+// ══════════════════════════════════════════
+function rerender() {
+  document.getElementById("progressDots").innerHTML = GROUP_LABELS.map((lbl,i)=>`
+    <div class="dot-wrap" onclick="${i<state.step?"goTo("+i+")":''}">
+      <div class="dot" style="background:${i<state.step?"#2ecc71":i===state.step?"#fff":"rgba(255,255,255,0.3)"}; ${i===state.step?"border:2px solid rgba(255,255,255,0.5)":""}"></div>
+      <span class="dot-label${i===state.step?" active":""}">${lbl}</span>
+    </div>`).join("");
+  const renders = [renderStep0, renderStep1, renderStep2, renderStep3, renderStep4, renderStep5, renderStep6];
+  document.getElementById("mainContent").innerHTML = renders[state.step]();
+}
+
+rerender();
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs => { regs.forEach(reg => reg.unregister()); });
+}
+</script>
+</body>
+</html>
